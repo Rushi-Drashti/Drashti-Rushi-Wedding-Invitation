@@ -48,6 +48,14 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 #hero h1{position:absolute;z-index:2;left:0;right:0;bottom:clamp(36px,8svh,80px);text-align:center;font-family:var(--serif);font-weight:500;font-size:clamp(38px,9vw,76px);line-height:1.08;color:var(--ivory);padding:0 20px;text-shadow:0 2px 24px rgba(0,0,0,.5)}
 #hero h1{white-space:nowrap;font-size:clamp(30px,10vw,76px)!important}
 #hero h1 span{display:inline;font-style:italic;color:var(--gold2);font-size:.75em;margin:0 .22em}
+/* phones (portrait): photo fills the whole screen, no empty band on top */
+@media (orientation:portrait) and (max-width:900px){
+ #hero{height:100svh;min-height:100svh}
+ #hero .hb{display:none}
+ #hero .hp{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;margin:0}
+ #hero .hp img{object-fit:cover;object-position:58% 40%}
+ #hero .hp::after{background:linear-gradient(180deg,rgba(53,9,15,.25) 0,transparent 14%,transparent 58%,rgba(53,9,15,.55) 80%,var(--bur2) 100%)}
+}
 body.lock #hero h1{opacity:0}
 body:not(.lock) #hero h1{animation:hin 1.8s .5s both ease-out}
 @keyframes hin{from{opacity:0;transform:translateY(18px);letter-spacing:.12em}to{opacity:1;transform:none}}
